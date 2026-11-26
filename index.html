@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>بلكه · كم يروح من وقتك على الجوال؟</title>
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بلكه">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Layout: full-bleed kiosk, one idea per screen; every visitor is a grey "blekka" block on a live wall; numbers wear notification-badge red. Single committed light look so the booth looks the same on any device. */
+:root {
+  --concrete: #F4F1EC;
+  --paper: #FFFFFF;
+  --block: #B4BCC2;
+  --block-edge: #879198;
+  --ink: #1C2229;
+  --ink-2: #5B636A;
+  --line: #DAD6CF;
+  --badge: #674063;
+  --badge-edge: #4A2B47;
+  --badge-ink: #FFFFFF;
+  --f-display: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+html { font-size: clamp(15px, 0.9vw + 0.6vh + 4px, 30px); height: 100%; }
+body { margin: 0; height: 100%; background: var(--concrete); color: var(--ink); font-family: var(--f-body); line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+#app { min-height: 100%; display: flex; flex-direction: column; position: relative; }
+.screen { flex: 1; display: flex; flex-direction: column; box-sizing: border-box; padding-block: clamp(14px, 3vh, 44px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { width: 100%; max-width: 1560px; margin-inline: auto; flex: 1; display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 32px); min-height: 0; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.35; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 4.2rem); }
+h2 { font-weight: 700; font-size: clamp(1.5rem, 2.7vw, 3rem); }
+p { margin: 0; }
+.muted { color: var(--ink-2); }
+.eyebrow { font-family: var(--f-display); font-weight: 700; color: var(--ink-2); font-size: 1rem; }
+bdi.num { unicode-bidi: isolate; direction: ltr; display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* Top bar */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; }
+.tagline { font-family: var(--f-body); font-weight: 500; font-size: 1rem; color: var(--ink-2); }
+.brand svg { width: 2.6rem; height: auto; display: block; }
+.pill { display: inline-flex; align-items: center; gap: .5em; background: var(--badge); color: var(--badge-ink); font-family: var(--f-display); font-weight: 700; padding: .35em .9em; border-radius: 999px; font-size: 1.05rem; }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; padding: .05em .55em; border-radius: 999px; background: var(--badge); color: var(--badge-ink); font-family: var(--f-display); font-weight: 700; line-height: 1.5; }
+
+/* Buttons */
+.btn { font: inherit; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; padding: .7em 1.6em; min-height: 56px; border-radius: 16px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 5px 0 #000; transition: transform .08s, box-shadow .08s; }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #000; }
+.btn.red { background: var(--badge); color: var(--badge-ink); box-shadow: 0 5px 0 var(--badge-edge); }
+.btn.red:active { box-shadow: 0 2px 0 var(--badge-edge); }
+.btn.ghost { background: transparent; color: var(--ink-2); box-shadow: none; border: 2px solid var(--line); }
+.btn.big { font-size: clamp(1.3rem, 2vw, 2rem); padding: .6em 1.8em; }
+.btn:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--badge); outline-offset: 3px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+/* Attract */
+.attract-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); min-height: 0; }
+.attract-copy { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: clamp(12px, 2.4vh, 28px); min-width: 0; }
+.attract-copy .hours-val { font-size: clamp(4rem, 9.5vw, 10rem); }
+.entry { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.2vh, 26px); }
+.side { display: flex; flex-direction: column; gap: clamp(10px, 1.6vh, 18px); min-width: 0; min-height: 0; }
+.side .wall { flex: 1; }
+.attract-copy .lead { font-size: 1.25rem; color: var(--ink-2); max-width: 30ch; }
+.live { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.live > div { background: var(--paper); border-radius: 16px; padding: .7rem .9rem; min-width: 0; }
+.live .v { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.8rem); line-height: 1.3; }
+.live .k { color: var(--ink-2); font-size: .9rem; }
+.live .hot .v { color: var(--badge); }
+.tv-hint { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; color: var(--badge); }
+.tv-only { display: none; }
+body.tv .tv-only { display: block; }
+body.tv .pad-only { display: none; }
+body.tv .attract-main { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+
+.wall { position: relative; background: var(--paper); border-radius: 22px; padding: clamp(12px, 1.6vw, 24px); display: flex; flex-direction: column; gap: .6rem; min-height: 300px; min-width: 0; }
+.wall-cap { color: var(--ink-2); font-size: .9rem; }
+.cols { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 1vw, 16px); min-height: 0; }
+.col { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 0; min-height: 0; }
+.stack { flex: 1; width: 100%; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: center; gap: 3px; min-height: 0; overflow: hidden; }
+.blk { width: var(--s, 22px); height: var(--s, 22px); background: var(--block); border-radius: calc(var(--s, 22px) * .2); box-shadow: inset 0 calc(var(--s, 22px) * -.16) 0 var(--block-edge); flex: none; }
+.col.hot .blk { background: var(--badge); box-shadow: inset 0 calc(var(--s, 22px) * -.16) 0 var(--badge-edge); }
+.col .blk.ghost, .col.hot .blk.ghost { background: transparent; box-shadow: none; outline: 2px dashed var(--line); outline-offset: -2px; }
+.col-label { font-family: var(--f-display); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.col-count { font-size: .85rem; color: var(--ink-2); }
+.col.hot .col-label { color: var(--badge); }
+.wall-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; color: var(--ink-2); pointer-events: none; }
+.spot { position: absolute; inset-inline: 1rem; top: 1rem; background: var(--ink); color: var(--paper); border-radius: 16px; padding: .8rem 1.1rem; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; z-index: 2; }
+.spot .badge { margin-inline-start: .4em; }
+
+/* Input */
+.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 3.4vh, 40px); text-align: center; }
+.how { background: var(--paper); border-radius: 14px; padding: .6rem 1rem; color: var(--ink-2); font-size: 1rem; }
+.how b { color: var(--ink); font-weight: 600; }
+.how .nw { white-space: nowrap; }
+.stepper { display: flex; align-items: center; gap: clamp(14px, 3vw, 40px); }
+.step-btn { width: clamp(64px, 7vw, 110px); height: clamp(64px, 7vw, 110px); border-radius: 22px; border: 0; background: var(--paper); color: var(--ink); font-family: var(--f-display); font-size: clamp(2rem, 3.6vw, 3.6rem); font-weight: 700; cursor: pointer; box-shadow: inset 0 -6px 0 var(--line); }
+.step-btn:active { box-shadow: inset 0 -2px 0 var(--line); transform: translateY(2px); }
+.hours-val { font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 12vw, 11rem); line-height: 1; min-width: 2ch; }
+.unit-lbl { font-family: var(--f-display); font-weight: 700; color: var(--ink-2); font-size: 1.2rem; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.chip { font: inherit; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; min-width: 4.2rem; min-height: 52px; padding: .3em .9em; border-radius: 14px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.err { color: var(--badge); font-weight: 600; min-height: 1.6em; }
+
+/* Reveal */
+.reveal-top { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(16px, 3vw, 48px); align-items: center; }
+.big-time { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.6rem, 8.4vw, 9rem); line-height: 1.1; color: var(--badge); }
+/* Waking-day strip: 16 blocks = 16 waking hours, phone hours fill in plum */
+.day { background: var(--paper); border-radius: 20px; padding: clamp(12px, 1.6vw, 24px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 2.4vw, 36px); align-items: center; box-shadow: inset 0 -6px 0 var(--line); }
+.day-pct { display: flex; align-items: center; gap: .7rem; }
+.pct { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.1; color: var(--badge); }
+.pct-lbl { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; line-height: 1.45; }
+.day-body { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.day-strip { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: clamp(3px, .4vw, 6px); }
+.cell { position: relative; height: clamp(26px, 4.2vh, 54px); background: var(--concrete); border-radius: clamp(4px, .5vw, 9px); overflow: hidden; box-shadow: inset 0 -4px 0 var(--line); }
+.cell i { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: var(--badge); box-shadow: inset 0 -4px 0 var(--badge-edge); }
+.day-cap { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-2); font-size: .9rem; }
+.day-cap b { color: var(--badge); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .cell i { transition: width .12s linear; } }
+.bars { display: grid; gap: .7rem; }
+.bar-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 6.5rem; gap: .8rem; align-items: center; }
+.bar-row .lbl { font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
+.bar-track { height: 1.5rem; background: var(--paper); border-radius: 8px; overflow: hidden; }
+.bar { height: 100%; width: 0; background: var(--block-edge); border-radius: 8px; transition: width 1.3s cubic-bezier(.2, .8, .2, 1); }
+.bar.you { background: var(--badge); }
+.bar-row .val { font-family: var(--f-display); font-weight: 700; font-size: 1rem; text-align: end; }
+.verdict { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
+.stat { background: var(--paper); border-radius: 20px; padding: clamp(12px, 1.6vw, 24px); min-width: 0; display: flex; flex-direction: column; gap: .2rem; box-shadow: inset 0 -6px 0 var(--line); }
+.stat .lbl { color: var(--ink-2); font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
+.stat .num { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 4.4vw, 4.6rem); line-height: 1.15; }
+.stat .unit { font-weight: 600; font-size: 1.05rem; }
+.stat.hot { background: var(--ink); color: var(--paper); box-shadow: inset 0 -6px 0 #000; }
+.stat.hot .lbl { color: var(--block); }
+.foot { color: var(--ink-2); font-size: .85rem; }
+
+/* Question */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); flex: 1; }
+.tile { font: inherit; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.15rem, 1.9vw, 2rem); text-align: start; background: var(--paper); color: var(--ink); border: 0; border-radius: 20px; padding: 1rem 1.2rem; min-height: 5rem; cursor: pointer; box-shadow: inset 0 -6px 0 var(--line); display: flex; align-items: center; gap: .7rem; }
+.tile:active { box-shadow: inset 0 -2px 0 var(--line); transform: translateY(2px); }
+.tile .mini { width: .9em; height: .9em; border-radius: .2em; background: var(--block); box-shadow: inset 0 -.15em 0 var(--block-edge); flex: none; }
+.tile.other { background: var(--ink); color: var(--paper); box-shadow: inset 0 -6px 0 #000; }
+.tile.other .mini { background: var(--badge); box-shadow: inset 0 -.15em 0 var(--badge-edge); }
+.other-box { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.other-box input { flex: 1; min-width: 0; font: inherit; font-size: 1.3rem; padding: .6em .9em; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); min-height: 56px; }
+.thinking { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; color: var(--ink-2); }
+
+/* Payoff */
+.payoff { flex: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 48px); align-items: stretch; }
+.fact { background: var(--ink); color: var(--paper); border-radius: 22px; padding: clamp(16px, 2.2vw, 34px); display: flex; flex-direction: column; justify-content: center; gap: .5rem; box-shadow: inset 0 -6px 0 #000; min-width: 0; }
+.fact .eyebrow { color: var(--block); }
+.fact h3 { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.8rem); line-height: 1.35; }
+.fact .need { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; color: var(--block); margin-top: .4rem; }
+.fact .foot { color: var(--block); }
+.unit-big { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.4rem, 7vw, 7rem); line-height: 1.05; color: var(--paper); }
+.unit-big .u { font-size: .38em; margin-inline-start: .25em; }
+.goal { background: var(--paper); border-radius: 22px; padding: clamp(14px, 2vw, 30px); display: flex; flex-direction: column; justify-content: center; gap: .8rem; box-shadow: inset 0 -6px 0 var(--line); min-width: 0; }
+.goal h3 { font-weight: 700; font-size: clamp(1.3rem, 2.1vw, 2.3rem); }
+.mile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: center; border-top: 2px solid var(--line); padding-top: .8rem; }
+.mile-l { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.mile .what { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; }
+.mile .hrs { color: var(--ink-2); font-size: .95rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.mile .when { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 3rem); color: var(--badge); white-space: nowrap; }
+.mile.hot { background: var(--badge); color: var(--badge-ink); border: 0; border-radius: 16px; padding: .8rem 1rem; box-shadow: inset 0 -5px 0 var(--badge-edge); }
+.mile.hot .hrs { color: #E8D9E5; }
+.mile.hot .when { color: var(--badge-ink); }
+.meter { display: inline-flex; gap: 3px; direction: rtl; }
+.meter b { width: .75rem; height: .75rem; border-radius: .18rem; background: var(--line); }
+.meter b.on { background: var(--badge); }
+.mile.hot .meter b { background: rgba(255, 255, 255, .28); }
+.mile.hot .meter b.on { background: var(--badge-ink); }
+.punch { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 1rem 1.2rem; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.15rem, 1.8vw, 1.9rem); line-height: 1.5; }
+.punch .badge { font-size: 1.1em; }
+.punch small { display: block; font-family: var(--f-body); font-weight: 400; font-size: .8rem; color: var(--block); margin-top: .3rem; }
+
+/* Offer */
+.offer { flex: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(16px, 3vw, 48px); align-items: center; }
+.offer-copy { display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 26px); min-width: 0; }
+.prices { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(10px, 1.4vw, 20px); }
+.price { background: var(--paper); border-radius: 22px; padding: clamp(14px, 1.8vw, 26px); display: flex; flex-direction: column; gap: .3rem; box-shadow: inset 0 -6px 0 var(--line); min-width: 0; }
+.price .q { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; }
+.price .amt { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.15; }
+.price .amt small { font-size: .4em; font-weight: 700; }
+.price .was { color: var(--ink-2); text-decoration: line-through; }
+.price.feat { background: var(--ink); color: var(--paper); box-shadow: inset 0 -6px 0 #000; position: relative; }
+.price.feat .note { color: var(--block); }
+.price.feat .tag { position: absolute; top: -.8em; inset-inline-start: 1rem; }
+.qr-card { background: var(--paper); border-radius: 22px; padding: 1.2rem; display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; min-width: 0; }
+#qr { width: clamp(140px, 16vw, 260px); aspect-ratio: 1; max-width: 100%; }
+#qr img, #qr canvas { width: 100% !important; height: auto !important; display: block; }
+.qr-url { font-size: .85rem; color: var(--ink-2); word-break: break-all; }
+.club { background: var(--badge); color: var(--badge-ink); border-radius: 26px; padding: clamp(18px, 2.6vw, 40px); display: flex; flex-direction: column; gap: .8rem; box-shadow: inset 0 -8px 0 var(--badge-edge); }
+.club h2 { font-size: clamp(1.8rem, 3.6vw, 4rem); }
+.club .sub { font-size: 1.25rem; }
+
+.release { position: absolute; inset: 0; z-index: 10; background: var(--badge); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; overflow: hidden; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.release h2 { font-size: clamp(3rem, 10vw, 10rem); color: #FFFFFF; line-height: 1.15; }
+.release p { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.2rem, 2.6vw, 2.6rem); color: #FFFFFF; }
+.release .rel-sub { font-weight: 500; opacity: .85; }
+.release > p, .release > h2 { position: relative; z-index: 1; }
+.release .door { position: absolute; top: 0; bottom: 0; width: 50%; background: repeating-linear-gradient(90deg, transparent 0 6%, #879198 6% 9%); pointer-events: none; }
+.release .door.l { left: 0; }
+.release .door.r { right: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .release:not([hidden]) .door.l { animation: doorL 1.1s .35s cubic-bezier(.6, 0, .4, 1) both; }
+  .release:not([hidden]) .door.r { animation: doorR 1.1s .35s cubic-bezier(.6, 0, .4, 1) both; }
+  @keyframes doorL { to { transform: translateX(-100%); } }
+  @keyframes doorR { to { transform: translateX(100%); } }
+}
+@media (prefers-reduced-motion: reduce) { .release .door { display: none; } }
+.status { position: absolute; inset-inline-end: max(12px, env(safe-area-inset-left, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px)); font-size: .72rem; color: var(--ink-2); display: flex; align-items: center; gap: .4em; z-index: 3; }
+.status i { width: .6em; height: .6em; border-radius: 50%; background: var(--block-edge); display: inline-block; }
+.status.ok i { background: #2E8B57; }
+.status.warn i { background: var(--badge); }
+.fs-btn { font: inherit; font-size: .8rem; background: transparent; border: 1px solid var(--line); color: var(--ink-2); border-radius: 10px; padding: .3em .8em; cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .blk.is-new { animation: drop .8s cubic-bezier(.3, 1.35, .5, 1) both; }
+  @keyframes drop { from { transform: translateY(-140px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .screen.enter .wrap > * { animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; }
+  .screen.enter .wrap > *:nth-child(2) { animation-delay: .08s; }
+  .screen.enter .wrap > *:nth-child(3) { animation-delay: .16s; }
+  .screen.enter .wrap > *:nth-child(4) { animation-delay: .24s; }
+  @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+  .stat.pop { animation: pop .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes pop { from { transform: scale(.9); } to { transform: none; } }
+  .spot { animation: rise .5s ease both; }
+}
+
+@media (max-width: 860px) {
+  .attract-main, .reveal-top, .payoff, .offer, .day { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prices { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 6.5rem minmax(0, 1fr) 5rem; }
+  .live { grid-template-columns: 1fr 1fr; }
+  .wall { min-height: 280px; }
+}
+
+/* Single iPad kiosk: no pinch or double-tap zoom, no text selection or long-press menus, no rubber-band scrolling */
+html, body { overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+input { -webkit-user-select: text; user-select: text; }
+.screen { padding-top: max(clamp(14px, 3vh, 44px), env(safe-area-inset-top, 0px)); padding-bottom: max(clamp(14px, 3vh, 44px), env(safe-area-inset-bottom, 0px)); }
+.qr-svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+
+<div id="app" dir="rtl" lang="ar">
+
+  <!-- HOME: the question and the time entry on one screen -->
+  <section class="screen" data-screen="attract">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand"><svg viewBox="282 265 460 493" aria-hidden="true"><rect x="282" y="296" width="460" height="462" rx="52" fill="#8A8C8D"/><rect x="282" y="265" width="460" height="462" rx="52" fill="#BDBDBB"/><g fill="#8A8C8D"><rect x="352" y="343" width="36" height="247" rx="6"/><rect x="352" y="343" width="106" height="35" rx="6"/><rect x="422" y="343" width="36" height="230" rx="6"/><rect x="352" y="555" width="318" height="35" rx="6"/><rect x="495" y="343" width="175" height="35" rx="6"/><rect x="495" y="343" width="35" height="230" rx="6"/><rect x="565" y="413" width="35" height="160" rx="14"/><rect x="635" y="343" width="35" height="141" rx="14"/><rect x="635" y="520" width="35" height="70" rx="14"/><rect x="352" y="615" width="248" height="35" rx="16"/><rect x="635" y="615" width="37" height="35" rx="12"/></g></svg><span>بلكه</span><span class="tagline">تقفل جوالك وترجّع لك وقتك</span></div>
+        <span class="pill"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="flex:none"><path d="M6 3h12M6 21h12M7.5 3c0 4.5 4.5 6 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 6-4.5 9s4.5 4.5 4.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>وقت الشاشة 10 ساعات أو أكثر؟ خذ بلكه مجاناً</span>
+      </div>
+      <div class="attract-main">
+        <div class="attract-copy">
+          <h1>كم ساعة من يومك تروح على الجوال؟</h1>
+          <p class="how">افتح <b>الإعدادات</b> ← <b>مدة استخدام الجهاز <bdi class="nw">(Screen Time)</bdi></b> ← خذ <b>المتوسط اليومي</b></p>
+          <div class="entry pad-only">
+            <div class="stepper">
+              <button class="step-btn" type="button" id="hPlus" aria-label="زيادة ساعة">+</button>
+              <div><div class="hours-val" id="hVal" aria-live="polite">0</div><div class="unit-lbl">ساعة</div></div>
+              <button class="step-btn" type="button" id="hMinus" aria-label="نقص ساعة">−</button>
+            </div>
+            <div class="chips" role="group" aria-label="الدقائق">
+              <span class="unit-lbl">و</span>
+              <button class="chip" type="button" data-min="0" aria-pressed="true">00</button>
+              <button class="chip" type="button" data-min="15" aria-pressed="false">15</button>
+              <button class="chip" type="button" data-min="30" aria-pressed="false">30</button>
+              <button class="chip" type="button" data-min="45" aria-pressed="false">45</button>
+              <span class="unit-lbl">دقيقة</span>
+            </div>
+            <p class="err" id="inErr" role="alert"></p>
+            <button class="btn red big" type="button" id="toReveal">وريني</button>
+          </div>
+          <div class="tv-only">
+            <p class="tv-hint">دخّل وقتك على الآيباد</p>
+            <p class="lead">وشوف كم يوم بالسنة رايح عليك.</p>
+          </div>
+        </div>
+        <div class="side">
+          <div class="live" aria-live="polite">
+            <div><div class="v" id="liveCount">0</div><div class="k">زائر اليوم</div></div>
+            <div><div class="v" id="liveAvg">–</div><div class="k">متوسطهم باليوم</div></div>
+            <div class="hot"><div class="v" id="liveClub">0</div><div class="k">بنادي العشر ساعات</div></div>
+            <div><div class="v" id="liveFreed">0</div><div class="k">مفرج عنهم اليوم</div></div>
+          </div>
+          <div class="wall" id="wall">
+            <div class="wall-cap">كل مربع = زائر، حسب ساعات الجوال باليوم</div>
+            <div class="cols" id="cols"></div>
+            <div class="wall-empty" id="wallEmpty" hidden>الجدار فاضي. أول واحد يحط مربعه.</div>
+            <div class="spot" id="spot" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section class="screen" data-screen="reveal" hidden>
+    <div class="wrap">
+      <div class="topbar"><span class="eyebrow">الخطوة 2 من 3</span><span></span></div>
+      <div class="reveal-top">
+        <div>
+          <div class="eyebrow">يومك على الجوال</div>
+          <div class="big-time"><bdi class="num" id="rvTime">0:00</bdi></div>
+          <p class="verdict" id="rvVerdict"></p>
+        </div>
+        <div class="bars" id="rvBars"></div>
+      </div>
+      <div class="day">
+        <div class="day-pct"><span class="pct"><bdi class="num" id="rvPct">0%</bdi></span><span class="pct-lbl">من يومك وانت صاحي<br>يروح على الجوال</span></div>
+        <div class="day-body">
+          <div class="day-strip" id="rvStrip" aria-hidden="true"></div>
+          <div class="day-cap"><span>تصحى</span><span>كل مربع = ساعة من الـ16 ساعة اللي انت صاحي فيها · <b>البنفسجي = جوالك</b></span><span>تنام</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="lbl">بالأسبوع</span><span class="num" data-count id="sWeek">0</span><span class="unit">ساعة</span></div>
+        <div class="stat"><span class="lbl">بالشهر</span><span class="num" data-count id="sMonth">0</span><span class="unit">يوم</span></div>
+        <div class="stat"><span class="lbl">بالسنة</span><span class="num" data-count id="sYear">0</span><span class="unit">يوم</span></div>
+        <div class="stat hot"><span class="lbl">خلال 10 سنين</span><span class="num" data-count id="sDecade">0</span><span class="unit">سنة من عمرك</span></div>
+      </div>
+      <div class="row"><p class="foot">اليوم هنا = 24 ساعة. <span id="srcNote"></span></p><span class="spacer"></span><button class="btn red big" type="button" data-go="question">طيب، وش الحل؟</button></div>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" data-screen="question" hidden>
+    <div class="wrap">
+      <div class="topbar"><span class="eyebrow">الخطوة 3 من 3</span><span></span></div>
+      <h2>ايش الشي اللي من زمان كنت تبي تسويه بس ما كان عندك وقت؟</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="other-box" id="otherBox" hidden>
+        <input id="otherText" type="text" maxlength="80" placeholder="اكتبه هنا… مثلاً: أتعلم الخط العربي" autocomplete="off">
+        <button class="btn red" type="button" id="otherGo">تم</button>
+      </div>
+      <div class="row" id="thinkRow" hidden><p class="thinking">نحسبها لك…</p><button class="btn ghost" type="button" id="skipThink">تخطّي</button></div>
+      <p class="err" id="otherErr" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- PAYOFF -->
+  <section class="screen" data-screen="payoff" hidden>
+    <div class="wrap">
+      <div class="topbar"><span class="eyebrow" id="pEyebrow">هدفك</span><span></span></div>
+      <h2>شف وش كان يمديك تسوي بهالوقت</h2>
+      <div class="payoff">
+        <div class="fact" id="fact"></div>
+        <div class="goal" id="goal"></div>
+      </div>
+      <div class="row"><div class="punch" id="punch"></div><span class="spacer"></span><button class="btn red big" type="button" data-go="offer">كيف أرجّع وقتي؟</button></div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="screen" data-screen="offer" hidden>
+    <div class="wrap">
+      <div class="topbar"><div class="brand"><span>بلكه</span></div><span class="pill">عرض المعرض بس</span></div>
+      <div class="offer">
+        <div class="offer-copy">
+          <div class="club" id="clubCard" hidden>
+            <span class="eyebrow" style="color:inherit">نادي العشر ساعات</span>
+            <h2><bdi class="num" id="clubTime">10:00</bdi> باليوم؟ بلكه لك مجاناً</h2>
+            <p class="sub">ورّ الموظف وقت الشاشة في جوالك واستلمها ببلاش.</p>
+            <p>تبي وحدة ثانية لخويك؟ بـ<span id="clubSecond">50</span> ريال بس.</p>
+            <p>وخذ بلكة حمرا، اكتب عليها هدفك وعلّقها على جدار الأهداف.</p>
+          </div>
+          <div id="normalCopy">
+            <h2>بلكه تقفل جوالك وترجّع لك وقتك</h2>
+            <p class="muted" style="font-size:1.2rem">تاخذ عنك الـ10% وأكثر، بدون شحن ولا بطارية.</p>
+          </div>
+          <div class="prices" id="prices">
+            <div class="price">
+              <span class="q">وحدة</span>
+              <span class="amt"><bdi class="num" id="pOne">99</bdi> <small>ريال</small></span>
+              <span class="was">بدل <span id="pWas">199</span></span>
+            </div>
+            <div class="price feat">
+              <span class="badge tag">الأكثر طلب</span>
+              <span class="q">ثنتين</span>
+              <span class="amt"><bdi class="num" id="pTwo">149</bdi> <small>ريال</small></span>
+              <span class="note">الثانية بـ<span id="pSecond">50</span> ريال: وحدة للسرير ووحدة للمكتب، أو تتحدى فيها خويك.</span>
+            </div>
+          </div>
+        </div>
+        <div class="qr-card">
+          <div id="qr" role="img" aria-label="رمز QR لمتجر بلكه"><svg class="qr-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h33v33H0z"/><path stroke="#1C2229" d="M0 0.5h7m3 0h1m1 0h3m1 0h4m1 0h1m1 0h1m2 0h7M0 1.5h1m5 0h1m2 0h7m1 0h1m2 0h1m3 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m3 0h2m4 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m4 0h4m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h7m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m2 0h3m1 0h3m2 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h4m2 0h2m3 0h4M0 8.5h1m1 0h5m3 0h2m1 0h1m1 0h3m1 0h1m2 0h3m1 0h5M1 9.5h4m2 0h1m4 0h1m3 0h2m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1M0 10.5h2m2 0h3m2 0h1m5 0h2m3 0h1m3 0h1m3 0h1m1 0h2M0 11.5h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m3 0h4m1 0h2m3 0h3M1 12.5h1m1 0h5m4 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h2M0 13.5h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m2 0h2m1 0h1m2 0h4M0 14.5h2m3 0h5m1 0h2m5 0h1m6 0h2m2 0h3M0 15.5h3m6 0h1m1 0h3m2 0h1m1 0h1m1 0h3m2 0h2m1 0h3M0 16.5h1m2 0h4m1 0h1m2 0h3m3 0h1m4 0h1m1 0h2m1 0h2m3 0h1M0 17.5h2m2 0h2m2 0h2m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1M1 18.5h1m4 0h3m3 0h1m1 0h4m2 0h3m3 0h3m1 0h2M0 19.5h1m2 0h2m2 0h2m1 0h1m3 0h6m1 0h2m4 0h4m1 0h1M1 20.5h1m4 0h1m1 0h2m3 0h4m3 0h1m1 0h1m1 0h2m1 0h3M0 21.5h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m2 0h1m2 0h2m4 0h1M0 22.5h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h5m1 0h1m3 0h2m3 0h1m1 0h1M0 23.5h1m6 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1M0 24.5h1m1 0h1m2 0h2m4 0h7m1 0h1m2 0h7m2 0h1M8 25.5h2m2 0h1m1 0h1m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m1 0h3m2 0h2m2 0h6m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m2 0h2m2 0h4m1 0h1M0 31.5h1m5 0h1m2 0h3m1 0h2m1 0h1m2 0h1m1 0h2m2 0h2m1 0h3M0 32.5h7m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m3 0h5m3 0h1"/></svg></div>
+          <strong>امسح واطلب من المتجر</strong>
+          <span class="qr-url" id="qrUrl"></span>
+        </div>
+      </div>
+      <div class="row"><span class="spacer"></span><button class="btn big" type="button" id="doneBtn">خلصت</button></div>
+    </div>
+  </section>
+
+  <div class="release" id="release" hidden aria-live="assertive">
+    <div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div>
+    <p>صدر قرار الإفراج</p>
+    <h2>تم الإفراج!</h2>
+    <p class="rel-sub">طلع من سجن الجوال · المفرج عنهم اليوم: <span id="relCount">0</span></p>
+  </div>
+  <div class="status" id="status"><button class="fs-btn" type="button" id="fsBtn" hidden>ملء الشاشة</button><i></i><span id="statusText">جاري الاتصال…</span></div>
+</div>
+
+<script>
+(() => {
+  // ---- Event settings: change these numbers before the event ----
+  const CONFIG = {
+    clubMinutes: 600,          // 10 hours a day = free Blekka
+    saudiAvgMinutes: 255,      // ~4h15m: estimates of daily mobile internet use in Saudi Arabia (GWI/DataReportal-based reports, 2023-24)
+    priceOne: 99, priceTwo: 149, priceWas: 199,
+    storeUrl: "https://useblekka.com/products/blekka-phone-break-tool", // the QR image in the page points here: regenerate it if this changes
+    idleResetMs: 75000,
+    cutShare: 0.10,
+    awakeHours: 16,            // 24 h minus 8 h sleep: the "waking day" strip on the reveal screen
+  };
+
+  // What each goal takes, in hours. "goal" reads after "عشان". Numbers are commonly cited estimates; "src" shows on screen.
+  const SKILLS = [
+    { id: "lang",   label: "أتعلم لغة جديدة",  goal: "تتكلم لغة جديدة بطلاقة",                hrs: 550, src: "مستوى B2 = تقريباً 500 إلى 600 ساعة تعلّم (تقديرات Cambridge)" },
+    { id: "read",   label: "أقرأ كتب أكثر",    goal: "تقرأ 12 كتاب، كتاب كل شهر",             hrs: 72,  src: "الكتاب المتوسط = تقريباً 6 ساعات قراءة" },
+    { id: "fit",    label: "أهتم بلياقتي",     goal: "تتمرن سنة كاملة مثل ما توصي منظمة الصحة العالمية", hrs: 130, src: "150 دقيقة رياضة بالأسبوع × 52 أسبوع = 130 ساعة" },
+    { id: "code",   label: "أتعلم برمجة",      goal: "تخلص منهج معسكر برمجة كامل",            hrs: 500, src: "معسكرات البرمجة المكثفة عادةً 400 إلى 600 ساعة" },
+    { id: "music",  label: "أتعلم عزف",        goal: "تعزف أغانيك المفضلة على البيانو أو العود", hrs: 100, src: "تقدير شائع لمبتدئ يعزف أغاني كاملة" },
+    { id: "art",    label: "أرسم أو أصمم",     goal: "ترسم بورتريه واقعي بالرصاص",            hrs: 200, src: "تقدير شائع لساعات التمرين" },
+    { id: "proj",   label: "أبدأ مشروعي",      goal: "تشتغل على مشروعك شهر دوام كامل",        hrs: 160, src: "شهر الدوام = 4 أسابيع × 40 ساعة" },
+    { id: "family", label: "وقت أكثر مع أهلي", goal: "تقضي أسبوع كامل مع أهلك، من الصبح لليل", hrs: 112, src: "7 أيام × 16 ساعة وانت صاحي" },
+    { id: "other",  label: "شي ثاني" },
+  ];
+  const FALLBACK_GOAL = { goal: "تتعلم أساسيات أي مهارة جديدة", hrs: 20, src: "Josh Kaufman: أول 20 ساعة تمرين تكفي للأساسيات" };
+
+  // ---- helpers ----
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const nf0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  const nf2d = new Intl.NumberFormat("en-US", { minimumIntegerDigits: 2, useGrouping: false });
+  const n0 = (x) => nf0.format(Math.round(x));
+  const n1 = (x) => nf1.format(x);
+  const clock = (min) => `${nf0.format(Math.floor(min / 60))}:${nf2d.format(Math.round(min % 60))}`;
+  // Saudi-dialect counting: 1 and 2 have their own words, 3-10 take the plural, 11+ the singular
+  const plural = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? `${n0(n)} ${few}` : `${n0(n)} ${many}`;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hm = (min) => {
+    const t = Math.round(min), h = Math.floor(t / 60), m = t % 60;
+    if (!h) return plural(Math.max(1, m), "دقيقة", "دقيقتين", "دقايق", "دقيقة");
+    return m ? `${n0(h)} س و${n0(m)} د` : plural(h, "ساعة", "ساعتين", "ساعات", "ساعة");
+  };
+  const half = (x) => Math.round(x * 2) / 2;
+  const span = (days) => {
+    if (days < 0.75) return "أقل من يوم";
+    if (days < 13.5) return plural(Math.max(1, Math.round(days)), "يوم", "يومين", "أيام", "يوم");
+    if (days < 27) return plural(Math.round(days / 7), "أسبوع", "أسبوعين", "أسابيع", "أسبوع");
+    const mo = days / 30.4;
+    if (mo < 11.5) {
+      const k = mo < 3 ? half(mo) : Math.round(mo);
+      return k === 1.5 ? "شهر ونص" : k === 2.5 ? "شهرين ونص" : plural(k, "شهر", "شهرين", "شهور", "شهر");
+    }
+    const y = days / 365, k = y < 3 ? half(y) : Math.round(y);
+    return k === 1.5 ? "سنة ونص" : k === 2.5 ? "سنتين ونص" : plural(k, "سنة", "سنتين", "سنوات", "سنة");
+  };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const lsGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const use = (name) => (window.claude && typeof window.claude.use === "function") ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTV = () => location.hash === "#tv";
+
+  // ---- state ----
+  const S = { screen: "attract", hours: 0, mins: 0, minutes: 0, entryId: null, skill: null, other: null, otherInfo: null, lastTouch: Date.now(), thinkCtl: null };
+  let db = null, remote = [], dbLive = false, firstSnap = true, newestId = null;
+  let relRemote = [], relPending = {}, relMine = new Set(), firstRel = true;
+  let localRel = lsGet("blekka_rel", []);
+  let pending = lsGet("blekka_pending", {});          // id -> entry not yet confirmed by the store
+  let localOnly = lsGet("blekka_local", []);          // used only when the store is unavailable
+  const writing = {};
+
+  // ---- screens ----
+  function show(name) {
+    S.screen = name;
+    $$(".screen").forEach((el) => {
+      const on = el.dataset.screen === name;
+      el.hidden = !on;
+      el.classList.toggle("enter", on);
+    });
+    $("#status").hidden = name !== "attract";
+    if (name === "attract") { renderWall(); renderInput(); }
+    if (name === "reveal") enterReveal();
+    if (name === "question") enterQuestion();
+    if (name === "payoff") enterPayoff();
+    if (name === "offer") enterOffer();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest("[data-go]");
+    if (go) show(go.dataset.go);
+  });
+  ["pointerdown", "keydown"].forEach((t) => document.addEventListener(t, () => { S.lastTouch = Date.now(); keepAwake(); }, { passive: true }));
+  setInterval(() => {
+    // reset after idle, also when someone left a half-entered time on the home screen
+    if ((S.screen !== "attract" || S.hours || S.mins) && Date.now() - S.lastTouch > CONFIG.idleResetMs) reset();
+  }, 5000);
+
+  function reset() {
+    S.hours = 0; S.mins = 0; S.minutes = 0; S.entryId = null; S.skill = null; S.other = null; S.otherInfo = null;
+    if (S.thinkCtl) { S.thinkCtl.abort(); S.thinkCtl = null; }
+    $("#otherText").value = ""; $("#otherBox").hidden = true; $("#thinkRow").hidden = true; $("#otherErr").textContent = "";
+    show("attract");
+  }
+
+  // ---- data: entries for today ----
+  function entriesToday() {
+    const day = today();
+    const map = new Map();
+    for (const e of remote) if (e.day === day) map.set(e.id, e);
+    for (const [id, e] of Object.entries(pending)) if (e.day === day) map.set(id, { id, ...e });
+    if (!db) for (const e of localOnly) if (e.day === day) map.set(e.id, e);
+    return Array.from(map.values()).filter((e) => typeof e.m === "number" && e.m > 0);
+  }
+  function stats() {
+    const list = entriesToday();
+    const buckets = [0, 0, 0, 0, 0, 0];
+    let sum = 0, club = 0;
+    for (const e of list) {
+      sum += e.m;
+      if (e.m >= CONFIG.clubMinutes) club++;
+      buckets[Math.min(5, Math.floor(e.m / 120))]++;
+    }
+    return { list, count: list.length, avg: list.length ? sum / list.length : 0, club, buckets };
+  }
+
+  function saveEntry() {
+    const id = S.entryId;
+    const entry = { m: S.minutes, day: today(), t: Date.now(), skill: S.skill, other: S.other ? String(S.other).slice(0, 120) : null };
+    if (!db) {
+      const i = localOnly.findIndex((e) => e.id === id);
+      if (i >= 0) localOnly[i] = { id, ...entry }; else localOnly.push({ id, ...entry });
+      lsSet("blekka_local", localOnly.slice(-2000));
+      newestId = id; renderLive();
+      return;
+    }
+    pending[id] = entry; lsSet("blekka_pending", pending);
+    newestId = id; renderLive();
+    flush(id);
+  }
+  function flush(id) {
+    if (!db || !pending[id]) return;
+    const data = pending[id];
+    writing[id] = (writing[id] || Promise.resolve())
+      .then(() => db.collection("entries").doc(id).set(data))
+      .then(() => { if (pending[id] === data) { delete pending[id]; lsSet("blekka_pending", pending); } })
+      .catch((e) => { if (e && (e.code === "invalid_argument" || e.code === "quota_exceeded")) { setStatus("warn", "ما قدرنا نحفظ: " + e.code); } });
+  }
+  setInterval(() => { if (db) Object.keys(pending).forEach(flush); }, 20000);
+
+  function setStatus(kind, text) {
+    const el = $("#status");
+    el.classList.toggle("ok", kind === "ok");
+    el.classList.toggle("warn", kind === "warn");
+    $("#statusText").textContent = text;
+  }
+
+  async function connect() {
+    db = await use("db");
+    if (!db) { setStatus("", ""); $("#status i").hidden = true; renderLive(); return; }
+    // move anything saved locally before the store was reachable
+    for (const e of localOnly) if (!pending[e.id]) { const { id, ...rest } = e; pending[id] = rest; }
+    localOnly = []; lsSet("blekka_local", []); lsSet("blekka_pending", pending);
+    Object.keys(pending).forEach(flush);
+    let timer = setTimeout(() => setStatus("warn", "ما فيه اتصال: نحفظ ونرسل لما يرجع النت"), 10000);
+    const subscribe = () => db.collection("entries").where("day", "==", today()).onSnapshot((snap) => {
+      remote = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) { clearTimeout(timer); dbLive = true; setStatus("ok", "مباشر"); }
+      if (!firstSnap) {
+        for (const ch of snap.docChanges()) if (ch.type === "added" && !pending[ch.doc.id]) { newestId = ch.doc.id; if (isTV()) spotlight(ch.doc.data()); }
+      }
+      firstSnap = false;
+      renderLive();
+    }, (err) => { clearTimeout(timer); setStatus("warn", "انقطع الاتصال بالبيانات"); });
+    subscribe();
+    // release gate: count everyone freed today, and show releases triggered on another screen
+    for (const r of localRel) if (r.day === today()) { const { id, ...rest } = r; relPending[id] = rest; flushRel(id); }
+    localRel = []; lsSet("blekka_rel", []);
+    db.collection("releases").where("day", "==", today()).onSnapshot((snap) => {
+      relRemote = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      for (const d of snap.docs) delete relPending[d.id];
+      if (!firstRel) for (const ch of snap.docChanges()) if (ch.type === "added" && !relMine.has(ch.doc.id) && isTV()) { showRelease(); ringBell(); }
+      firstRel = false;
+      renderLive();
+    }, () => {});
+  }
+
+  // ---- release gate: a clicker press on the TV view frees the buyer ----
+  function freedToday() {
+    const d = today();
+    if (!db) return localRel.filter((r) => r.day === d).length;
+    const ids = new Set(relRemote.filter((r) => r.day === d).map((r) => r.id));
+    for (const [id, r] of Object.entries(relPending)) if (r.day === d) ids.add(id);
+    return ids.size;
+  }
+  function flushRel(id) {
+    if (!db || !relPending[id]) return;
+    db.collection("releases").doc(id).set(relPending[id]).catch(() => {});
+  }
+  function triggerRelease() {
+    const id = Date.now().toString(36) + "-r" + Math.random().toString(36).slice(2, 6);
+    const entry = { day: today(), t: Date.now() };
+    relMine.add(id);
+    if (db) { relPending[id] = entry; flushRel(id); }
+    else { localRel.push({ id, ...entry }); lsSet("blekka_rel", localRel.slice(-2000)); }
+    renderLive(); showRelease(); ringBell();
+  }
+  let relT;
+  function showRelease() {
+    const el = $("#release");
+    $("#relCount").textContent = n0(freedToday());
+    el.hidden = true; void el.offsetWidth; el.hidden = false;
+    clearTimeout(relT); relT = setTimeout(() => { el.hidden = true; }, 6500);
+  }
+  let actx = null;
+  function ringBell(strikes = 3) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const master = actx.createGain(); master.gain.value = 0.35; master.connect(actx.destination);
+      const base = 784, partials = [[1, 1], [2.0, 0.55], [2.76, 0.35], [5.4, 0.2], [8.93, 0.1]];
+      for (let k = 0; k < strikes; k++) {
+        const t0 = actx.currentTime + 0.05 + k * 0.42;
+        for (const [ratio, amp] of partials) {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = "sine"; o.frequency.value = base * ratio;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(amp * 0.5, t0 + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.2 / Math.sqrt(ratio));
+          o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 2.4);
+        }
+      }
+    } catch {}
+  }
+  const CLICKER_KEYS = ["PageDown", "PageUp", "ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", " ", "Enter", "b", "B"];
+  document.addEventListener("keydown", (e) => {
+    if (!CLICKER_KEYS.includes(e.key) || e.target.closest("input, textarea")) return;
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest("button")) return;
+    e.preventDefault(); triggerRelease();
+  });
+
+  // staff on the iPad: hold the "freed today" tile for a second to run the release
+  let holdT = null;
+  const freedTile = $("#liveFreed").parentElement;
+  const stopHold = () => { clearTimeout(holdT); holdT = null; };
+  freedTile.addEventListener("pointerdown", () => { stopHold(); holdT = setTimeout(() => { holdT = null; triggerRelease(); }, 1000); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((t) => freedTile.addEventListener(t, stopHold));
+  // Safari only plays sound after a touch, so wake the audio on every tap
+  function unlockAudio() {
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {}
+  }
+  ["pointerup", "click"].forEach((t) => document.addEventListener(t, unlockAudio, { passive: true }));
+
+  // ---- attract: live numbers + block wall ----
+  const LABELS = ["0–2", "2–4", "4–6", "6–8", "8–10", "+10"];
+  function renderLive() {
+    const st = stats();
+    $("#liveCount").textContent = n0(st.count);
+    $("#liveAvg").innerHTML = st.count ? `<bdi class="num">${clock(st.avg)}</bdi>` : "–";
+    $("#liveClub").textContent = n0(st.club);
+    $("#liveFreed").textContent = n0(freedToday());
+    if (S.screen === "attract") renderWall(st);
+  }
+  function renderWall(st = stats()) {
+    const cols = $("#cols");
+    const byBucket = [[], [], [], [], [], []];
+    st.list.slice().sort((a, b) => (a.t || 0) - (b.t || 0)).forEach((e) => byBucket[Math.min(5, Math.floor(e.m / 120))].push(e));
+    cols.innerHTML = "";
+    byBucket.forEach((items, i) => {
+      const col = document.createElement("div");
+      col.className = "col" + (i === 5 ? " hot" : "");
+      const stack = document.createElement("div");
+      stack.className = "stack";
+      if (!items.length && !st.count) { const g = document.createElement("div"); g.className = "blk ghost"; stack.appendChild(g); }
+      items.forEach((e) => {
+        const b = document.createElement("div");
+        b.className = "blk" + (e.id === newestId ? " is-new" : "");
+        stack.appendChild(b);
+      });
+      const lbl = document.createElement("div"); lbl.className = "col-label"; lbl.textContent = LABELS[i] + " س";
+      const cnt = document.createElement("div"); cnt.className = "col-count"; cnt.textContent = n0(items.length);
+      col.append(stack, lbl, cnt);
+      cols.appendChild(col);
+    });
+    $("#wallEmpty").hidden = st.count > 0;
+    sizeBlocks(byBucket.map((x) => x.length));
+    newestId = null;
+  }
+  function sizeBlocks(counts) {
+    const stack = $("#cols .stack");
+    if (!stack) return;
+    const W = stack.clientWidth, H = stack.clientHeight, gap = 3;
+    const maxN = Math.max(1, ...counts);
+    let best = 0;
+    for (let per = 1; per <= 30; per++) {
+      const rows = Math.ceil(maxN / per);
+      const s = Math.min((W - (per - 1) * gap) / per, (H - (rows - 1) * gap) / rows);
+      if (s > best) best = s;
+    }
+    const s = Math.max(3, Math.min(Math.floor(best), 40));
+    $("#cols").style.setProperty("--s", s + "px");
+  }
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (S.screen === "attract") renderWall(); }, 150); });
+
+  let spotT;
+  function spotlight(e) {
+    if (!e || typeof e.m !== "number") return;
+    const el = $("#spot");
+    const yearDays = (e.m / 60) * 365 / 24;
+    el.innerHTML = `زائر جديد: <bdi class="num">${clock(e.m)}</bdi> باليوم = <span class="badge">${n0(yearDays)}</span> يوم بالسنة` + (e.m >= CONFIG.clubMinutes ? ` · دخل نادي العشر ساعات` : "");
+    el.hidden = false;
+    clearTimeout(spotT); spotT = setTimeout(() => { el.hidden = true; }, 9000);
+  }
+
+  // ---- input ----
+  function renderInput() {
+    $("#hVal").textContent = n0(S.hours);
+    $$(".chip").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.min) === S.mins)));
+    $("#inErr").textContent = "";
+  }
+  $("#hPlus").addEventListener("click", () => { S.hours = Math.min(20, S.hours + 1); renderInput(); });
+  $("#hMinus").addEventListener("click", () => { S.hours = Math.max(0, S.hours - 1); renderInput(); });
+  $$(".chip").forEach((c) => c.addEventListener("click", () => { S.mins = Number(c.dataset.min); renderInput(); }));
+  $("#toReveal").addEventListener("click", () => {
+    const total = S.hours * 60 + S.mins;
+    if (total < 15) { $("#inErr").textContent = "اختر وقتك أول: اضغط + للساعات"; return; }
+    if (total > 20 * 60) { $("#inErr").textContent = "أكثر شي 20 ساعة"; return; }
+    S.minutes = total;
+    S.entryId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    saveEntry();
+    show("reveal");
+  });
+
+  // ---- reveal ----
+  function countUp(el, to, fmt, delay) {
+    if (reduced) { el.textContent = fmt(to); return; }
+    el.textContent = fmt(0);
+    const start = performance.now() + delay, dur = 1300;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - start) / dur));
+      const k = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * k);
+      if (p < 1) requestAnimationFrame(tick); else el.closest(".stat")?.classList.add("pop");
+    };
+    requestAnimationFrame(tick);
+  }
+  function enterReveal() {
+    const m = S.minutes, h = m / 60;
+    $("#rvTime").textContent = clock(m);
+    const st = stats();
+    const rows = [{ lbl: "أنت", v: m, you: true }];
+    if (st.count >= 5) rows.push({ lbl: "زوار اليوم", v: st.avg });
+    rows.push({ lbl: "السعودية تقريباً", v: CONFIG.saudiAvgMinutes });
+    const max = Math.max(...rows.map((r) => r.v)) * 1.08;
+    $("#rvBars").innerHTML = rows.map((r) => `<div class="bar-row"><span class="lbl">${r.lbl}</span><div class="bar-track"><div class="bar${r.you ? " you" : ""}" data-w="${(r.v / max * 100).toFixed(1)}"></div></div><span class="val"><bdi class="num">${clock(r.v)}</bdi></span></div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => $$("#rvBars .bar").forEach((b) => { b.style.width = b.dataset.w + "%"; })));
+    const diff = m - CONFIG.saudiAvgMinutes;
+    $("#rvVerdict").textContent = diff >= 15 ? `أعلى من متوسط السعودية بـ ${hm(diff)}` : diff <= -15 ? `أقل من متوسط السعودية. زين، بس شوف الحسبة:` : `تقريباً نفس متوسط السعودية.`;
+    $$(".stat").forEach((s) => s.classList.remove("pop"));
+    countUp($("#sWeek"), h * 7, n0, 200);
+    countUp($("#sMonth"), h * 30 / 24, n1, 500);
+    countUp($("#sYear"), h * 365 / 24, n0, 800);
+    countUp($("#sDecade"), h * 10 / 24, n1, 1100);
+    // waking-day strip: one block per waking hour, phone hours fill in plum one after another
+    const awake = CONFIG.awakeHours;
+    countUp($("#rvPct"), Math.min(100, h / awake * 100), (x) => `${n0(x)}%`, 400);
+    $("#rvStrip").innerHTML = Array.from({ length: awake }, () => `<span class="cell"><i></i></span>`).join("");
+    const cells = $$("#rvStrip i");
+    const fill = () => cells.forEach((c, i) => {
+      c.style.transitionDelay = reduced ? "0ms" : `${400 + i * 120}ms`;
+      c.style.width = `${Math.max(0, Math.min(1, h - i)) * 100}%`;
+    });
+    if (reduced) fill(); else requestAnimationFrame(() => requestAnimationFrame(fill));
+    $("#srcNote").textContent = "متوسط السعودية تقديري (استخدام الإنترنت بالجوال).";
+  }
+
+  // ---- question ----
+  function enterQuestion() {
+    $("#otherErr").textContent = "";
+    $("#thinkRow").hidden = true;
+  }
+  $("#tiles").innerHTML = SKILLS.map((s) => `<button class="tile${s.id === "other" ? " other" : ""}" type="button" data-skill="${s.id}"><span class="mini" aria-hidden="true"></span>${s.label}</button>`).join("");
+  $("#tiles").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-skill]");
+    if (!t) return;
+    const id = t.dataset.skill;
+    if (id === "other") { $("#otherBox").hidden = false; $("#otherText").focus(); return; }
+    S.skill = id; S.other = null; S.otherInfo = null;
+    saveEntry();
+    show("payoff");
+  });
+  $("#otherText").addEventListener("input", () => { $("#otherErr").textContent = ""; });
+  $("#otherText").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#otherGo").click(); });
+  $("#otherGo").addEventListener("click", async () => {
+    const text = $("#otherText").value.trim();
+    if (text.length < 2) { $("#otherErr").textContent = "اكتب الشي اللي تبيه أول"; return; }
+    $("#otherText").blur();
+    S.skill = "other"; S.other = text; S.otherInfo = null;
+    saveEntry();
+    $("#otherBox").hidden = true; $("#thinkRow").hidden = false;
+    S.otherInfo = await classifyOther(text);
+    if (S.screen !== "question" || S.skill !== "other") return;
+    $("#thinkRow").hidden = true;
+    show("payoff");
+  });
+  $("#skipThink").addEventListener("click", () => { if (S.thinkCtl) S.thinkCtl.abort(); });
+
+  async function classifyOther(text) {
+    const sample = await use("sample");
+    if (!sample) return null;
+    const ctl = new AbortController(); S.thinkCtl = ctl;
+    const prompt = `A visitor at a phone screen-time booth in Saudi Arabia was asked "What have you wanted to do for a long time but never had time for?". Their answer is between the markers:
+<<<${text}>>>
+Reply with only JSON: {"safe": boolean, "label": string, "milestone": string, "hours": number}
+- safe: false if the answer is not a real personal goal or activity, or is rude, sexual, hateful, political or mocks someone; otherwise true.
+- label: the activity as a short Saudi Arabic noun phrase of 1-3 words that reads naturally after "تحترف" (for example "الخط العربي" or "السباحة").
+- milestone: a short Saudi Arabic second-person verb phrase, at most 6 words, that reads naturally after "عشان" and names a realistic "good level" in that activity.
+- hours: a conservative, commonly cited estimate of practice hours to reach that milestone, between 20 and 3000.
+Example: {"safe": true, "label": "الخط العربي", "milestone": "تكتب بخط النسخ بثقة", "hours": 300}`;
+    try {
+      const r = await sample.json(prompt, { modelTier: "quick", signal: ctl.signal });
+      if (!r || r.safe !== true) return null;
+      const hours = Number(r.hours);
+      const label = String(r.label || "").trim().slice(0, 30);
+      const milestone = String(r.milestone || "").trim().slice(0, 50);
+      if (!label || !milestone || !(hours >= 20 && hours <= 3000)) return null;
+      return { label, milestone, hours };
+    } catch (e) {
+      return null;
+    } finally {
+      if (S.thinkCtl === ctl) S.thinkCtl = null;
+    }
+  }
+
+  // ---- payoff ----
+  function enterPayoff() {
+    const m = S.minutes, h = m / 60;
+
+    // pick the goal: a listed skill, the AI estimate for "شي ثاني", or the 20-hour basics fallback
+    let sk = SKILLS.find((s) => s.id === S.skill && s.hrs), label = sk ? sk.label : null;
+    if (!sk && S.skill === "other" && S.otherInfo) { sk = { goal: S.otherInfo.milestone, hrs: S.otherInfo.hours, src: "تقدير تقريبي" }; label = S.otherInfo.label; }
+    if (!sk) sk = FALLBACK_GOAL;
+    $("#pEyebrow").textContent = label ? `هدفك: ${label}` : "هدفك";
+    const H = sk.hrs;
+
+    // the fact: what the goal takes
+    $("#fact").innerHTML = `<span class="eyebrow">عشان</span><h3>${esc(sk.goal)}</h3><span class="need">تحتاج تقريباً</span><div class="unit-big"><bdi class="num">${n0(H)}</bdi><span class="u">ساعة</span></div><p class="foot">${esc(sk.src)}</p>`;
+
+    // the three ways to find those hours inside the phone time they already spend
+    const ways = [
+      { what: "كل وقت جوالك", share: 1 },
+      { what: "نص وقت جوالك", share: 0.5 },
+      { what: `${n0(CONFIG.cutShare * 100)}% بس من وقت جوالك`, share: CONFIG.cutShare, hot: true },
+    ];
+    const meter = (share) => `<span class="meter" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<b${i < Math.round(share * 10) ? ' class="on"' : ""}></b>`).join("")}</span>`;
+    $("#goal").innerHTML = `<h3>تجمع هالـ<bdi class="num">${n0(H)}</bdi> ساعة لو حطيت فيه:</h3>` + ways.map((w) =>
+      `<div class="mile${w.hot ? " hot" : ""}"><div class="mile-l"><span class="what">${w.what}</span><span class="hrs">${meter(w.share)}${hm(m * w.share)} باليوم</span></div><span class="when">${span(H / (h * w.share))}</span></div>`
+    ).join("");
+
+    // the punch: the time they've been looking for is already there, the phone has it
+    const yearH = h * 365, k = yearH / H;
+    const enough = k < 0.95 ? `لـ${n0(k * 100)}% من هالهدف` : `لهالهدف ${plural(Math.round(k), "مرة وحدة", "مرتين", "مرات", "مرة")}`;
+    $("#punch").innerHTML = `الوقت اللي من زمان تدوره؟ موجود. بس جوالك ماخذه.<small>جوالك ياخذ منك ${n0(yearH)} ساعة بالسنة. تكفي ${enough} كل سنة.</small>`;
+  }
+
+  // ---- offer ----
+  let qrMade = false;
+  function enterOffer() {
+    const club = S.minutes >= CONFIG.clubMinutes;
+    $("#clubCard").hidden = !club;
+    $("#normalCopy").hidden = club;
+    $("#clubTime").textContent = clock(S.minutes);
+    if (!qrMade) {
+      qrMade = true;
+      $("#qrUrl").textContent = CONFIG.storeUrl.replace(/^https?:\/\//, "");
+    }
+  }
+  $("#doneBtn").addEventListener("click", reset);
+
+  // ---- prices from config ----
+  $("#pOne").textContent = n0(CONFIG.priceOne);
+  $("#pTwo").textContent = n0(CONFIG.priceTwo);
+  $("#pWas").textContent = n0(CONFIG.priceWas);
+  $("#pSecond").textContent = n0(CONFIG.priceTwo - CONFIG.priceOne);
+  $("#clubSecond").textContent = n0(CONFIG.priceTwo - CONFIG.priceOne);
+
+  // ---- kiosk niceties ----
+  let wakeLock = null;
+  async function keepAwake() {
+    if (wakeLock || !("wakeLock" in navigator)) return;
+    try { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } catch {}
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) keepAwake(); });
+  const root = document.documentElement;
+  const reqFS = root.requestFullscreen || root.webkitRequestFullscreen;
+  document.addEventListener("gesturestart", (e) => e.preventDefault());
+  document.addEventListener("contextmenu", (e) => { if (!e.target.closest("input")) e.preventDefault(); });
+  const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+  if (reqFS && !standalone) {
+    $("#fsBtn").hidden = false;
+    $("#fsBtn").addEventListener("click", () => { try { const p = reqFS.call(root); if (p && p.catch) p.catch(() => {}); } catch {} });
+    const fsSync = () => { $("#fsBtn").hidden = !!(document.fullscreenElement || document.webkitFullscreenElement); };
+    ["fullscreenchange", "webkitfullscreenchange"].forEach((t) => document.addEventListener(t, fsSync));
+  }
+  function applyMode() { document.body.classList.toggle("tv", isTV()); if (isTV()) show("attract"); }
+  addEventListener("hashchange", applyMode);
+
+  root.lang = "ar"; root.dir = "rtl";
+  applyMode();
+  show("attract");
+  renderLive();
+  connect();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
