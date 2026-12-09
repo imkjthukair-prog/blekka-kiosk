@@ -107,14 +107,19 @@
     demo: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/58fed3f1-32c9-410c-aff5-3ea79a848973.mp4',   // phone tapping Blekka (real demo, vertical 720x1280, 6s, 0.8MB)
     demoPoster: ZM + '0f25c4f8-4f8f-4f00-813b-05f31c745b2c.jpg',
     demoTall: true,       // true when the demo is a vertical (9:16) phone clip
-    how: [ZM + '4b265bc9-fb4a-4291-91f2-f6bde371aec6.png', ZM + '35176c0e-98e3-423b-bc98-d2dd6ded1cee.png', ZM + '7bce80ed-b4ff-4f28-9fa2-06aa798496bc.png', ZM + '1018d145-f8c1-4c60-8bc5-ef15ced5cd79.jpg', ZM + '46519c2f-adf7-4429-81c6-932045536483.png', ZM + 'de16d46d-8923-45c5-9ac5-aed73cd7514a.png'],   // step photos; each step in HOME.how picks one by number (0 = first)
-    diff: ZM + '4e806d57-50e5-4051-bb53-81f98565683c.jpg',
+    how: [ZM + '4b265bc9-fb4a-4291-91f2-f6bde371aec6.png', ZM + '35176c0e-98e3-423b-bc98-d2dd6ded1cee.png', ZM + '7bce80ed-b4ff-4f28-9fa2-06aa798496bc.png', ZM + '1018d145-f8c1-4c60-8bc5-ef15ced5cd79.jpg|55% 50%', ZM + '46519c2f-adf7-4429-81c6-932045536483.png', ZM + 'de16d46d-8923-45c5-9ac5-aed73cd7514a.png'],   // step photos; each step in HOME.how picks one by number (0 = first)
+    diff: ZM + '56a4bc47-de35-456d-a0c1-23b78b66a391.jpg|17% 100%',   // phone + tile left on the nightstand, away from the person; anchored so the tile stays clear of the chips
     focus: ZM + '33fecc0f-36f8-4502-a08b-b6fec1b3b70a.jpg',
-    modes: [ZM + '3ccd0aca-e92d-4583-a95c-0e808c3225d7.jpg', ZM + 'c5c5746d-55e4-4671-919a-c02cea09d1d9.jpg', ZM + '5780b42d-b2ba-4806-b56f-900bb306326a.jpg', ZM + 'aa3ef83d-aa77-4e36-b72e-ee8322ace77b.jpg'],   // study, family, workout, deep work (real photos, 2026-12-10)
-    buy: ZM + '386da016-c23e-4071-9458-af3bbaf75231.jpg',
+    modes: [ZM + '3ccd0aca-e92d-4583-a95c-0e808c3225d7.jpg', ZM + 'c5c5746d-55e4-4671-919a-c02cea09d1d9.jpg', ZM + '54d85d65-b946-4a8c-8356-016f4ef6007e.jpg|30% 50%', ZM + 'aa3ef83d-aa77-4e36-b72e-ee8322ace77b.jpg'],   // study, family, workout, deep work (real photos, 2026-12-10)
+    buy: ZM + '386da016-c23e-4071-9458-af3bbaf75231.jpg|50% 26%',   // tile sits left, clear of the price card
     stories: ['', '', '', ''],   // real customer videos; the section stays hidden until at least one is set
-    reasons: ZM + 'dda7d974-8b9a-4acd-8db6-b8e7ea6d3301.jpg',
-    outro: [ZM + 'ca7a9fad-5aed-478c-82fc-42d723faeb4a.jpg', ZM + '553b10f8-02ad-495f-bdcc-41061dc97a33.jpg', ZM + '55c88e13-3155-48bf-94f0-2c52709b428d.jpg', ZM + '518eb234-5252-4f11-a319-4c512a3f33d6.jpg', ZM + 'f13b607e-c7ce-47a2-8100-d5e8ee32d615.jpg']
+    reasons: ZM + 'dda7d974-8b9a-4acd-8db6-b8e7ea6d3301.jpg',   // light background keeps the dark heading readable
+    outro: [ZM + '5780b42d-b2ba-4806-b56f-900bb306326a.jpg|55% 50%', ZM + 'c22901ae-b829-4463-ab92-d013720c2e72.jpg', ZM + 'f9d67437-9428-4c3e-8054-b589f7bd477e.jpg|50% 100%', ZM + 'f129b7eb-434b-4066-838d-b92b5f1553b2.jpg|70% 35%', ZM + 'ec2b5101-69ad-4cb5-9d14-9f23691ca816.jpg|60% 14%'],   // frames: wide, wide (desktop only), tall, square, square
+    // photo wall ("حطّها بعيد عن يدك"): [url, width, height] so every photo keeps its own shape, no cropping
+    wall: [[ZM + '4e806d57-50e5-4051-bb53-81f98565683c.jpg', 2400, 1090], [ZM + 'b8ea90d2-61b5-42d3-ae11-e87d8e904fca.jpg', 2048, 2048], [ZM + '9e683dc2-a1d6-4b14-a051-28f93ed7314c.jpg', 1817, 2272],
+      [ZM + '3d18c6f4-cf59-4076-a398-09c5e0a52d3e.jpg', 2400, 1130], [ZM + '0202ea8e-b2c9-45d8-bd74-d6102bd09c83.jpg', 2048, 2048], [ZM + '377bdfb1-fb11-4e6f-b773-97cf6b4cbf0b.jpg', 2016, 2016],
+      [ZM + '274c19ee-df7b-4a4c-97af-42aab888cf3b.jpg', 1600, 2560], [ZM + 'd52cbd27-9ee7-453a-8a7f-47987e634fda.jpg', 2400, 1364], [ZM + 'da872196-3ed6-41b3-895f-aa0b12adc19f.jpg', 2048, 2048],
+      [ZM + '4fda8cf1-3c3a-4575-82a6-51fd02411385.jpg', 2048, 2048], [ZM + '9e055d0b-8a2b-428e-b5ca-da10dd34616f.jpg', 1700, 1088], [ZM + '26d0c69e-b519-43df-aa2b-3f4978cf52b9.jpg', 1884, 1884], [ZM + '9fe37f98-2a7f-46e2-97e0-0d234c8cce41.jpg', 2400, 1350]]
   };
   var HOME = {
     hero: { kicker: 'صُنع في السعودية', title: 'جوالك بس<br>بدون المشتّتات', text: 'بلكه قطعة صغيرة تقفل مشتّتات جوالك بلمسة، وما تفتحها إلا لمسة ثانية.', cta: 'تسوّق الآن' },
@@ -130,6 +135,7 @@
     diff: { title: 'وش يميّز بلكه؟', lead: 'ما تقدر تضغط «تجاهل الحد» وتكمّل. في الحلول الثانية، «المفتاح» اللي يرجّع المشتّتات دايم في يدك.',
       chips: [['حدود وقت الشاشة', 'سهل تتجاهلها'], ['حذف التطبيقات', 'سهل ترجع تنزّلها'], ['الوضع الرمادي', 'سهل تلغيه']],
       note: 'بلكه تخليك تترك المفتاح بعيد، وجوالك يصير بدون مشتّتات لين ترجع له.' },
+    wall: { title: 'حطّها بعيد عن يدك', lead: 'على الكوميدينة، جنب اللابتوب، في المطبخ أو بين كتبك. كل ما كانت أبعد، صار فتح المشتّتات قرار مو عادة.' },
     focus: { off: 'ركّز', on: 'مقفول', notis: [['واتساب', '٩٢٣', 'whatsapp'], ['انستقرام', '٣٥', 'instagram'], ['تيك توك', '٢١', 'tiktok'], ['يوتيوب', '١٨', 'youtube'], ['إكس', '٨٨', 'x'], ['سناب', '٤٤', 'snapchat']] },
     modes: { title: 'استفد من كل لحظة', lead: 'سوّ أوضاع تناسب يومك وأهدافك.', items: [
       ['وضع المذاكرة', 'يقفل ٨ تطبيقات', 'ذاكر بعمق وبدون توتر. لا تايملاين ولا مشتّتات، بس تركيز.'],
@@ -165,14 +171,16 @@
 
   var CROSS = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" vector-effect="non-scaling-stroke"/><line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke"/></svg>';
   function zimg(u, w) { return 'https://img.zid.store/img/w=' + w + ',q=85,f=auto/' + u; }
+  function mpos(u) { var i = (u || '').indexOf('|'); return i < 0 ? [u, ''] : [u.slice(0, i), u.slice(i + 1)]; }   // 'url|40% 60%' → [url, object-position]
   function slot(url, label, sizes, poster) {
+    var mp = mpos(url), ps = mp[1] ? ' style="object-position:' + mp[1] + '"' : ''; url = mp[0];
     if (url) {
       if (/\.(mp4|webm|mov)(\?|$)/i.test(url))
         return '<div class="bk-media"><video data-bk-src="' + url + '"' + (poster ? ' poster="' + zimg(poster, 1400) + '"' : '') + ' muted loop playsinline preload="none"></video></div>';
       if (url.indexOf('https://media.zid.store/') === 0)
         return '<div class="bk-media"><img src="' + zimg(url, 1400) + '" srcset="' + [640, 960, 1400, 2000].map(function (w) { return zimg(url, w) + ' ' + w + 'w'; }).join(', ') +
-          '" sizes="' + (sizes || '100vw') + '" alt="" loading="lazy" decoding="async"></div>';
-      return '<div class="bk-media"><img src="' + url + '" alt="" loading="lazy"></div>';
+          '" sizes="' + (sizes || '100vw') + '" alt="" loading="lazy" decoding="async"' + ps + '></div>';
+      return '<div class="bk-media"><img src="' + url + '" alt="" loading="lazy"' + ps + '></div>';
     }
     return '<div class="bk-ph">' + CROSS + '<span>' + label + '</span></div>';
   }
@@ -187,7 +195,10 @@
     '.bk-collage>div:nth-child(5){display:block;top:0;bottom:auto;left:58%;width:42%;height:36%}' +
     '.bk-reasons-box{background:#EAE4DF;min-height:0;justify-content:flex-start}' +
     '.bk-reasons-box>.bk-media{position:relative;inset:auto;z-index:0;order:1;aspect-ratio:4/3;height:auto;border-radius:18px;margin-top:28px}.bk-reasons-box .bk-reasons-grid{order:2;margin-top:12px}' +
-    '.bk-diff-media .bk-media img{object-position:6% 50%}}' +
+    '}' +
+    '.bk-wall{columns:4;column-gap:14px;margin-top:clamp(24px,3vw,40px)}.bk-wall>figure{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:20px;overflow:hidden;background:#EAE4DF}' +
+    '.bk-wall .bk-media{position:absolute;inset:0;width:100%;height:100%}.bk-wall img{display:block;width:100%;height:100%;object-fit:cover}' +
+    '@media (max-width:900px){.bk-wall{columns:3}}@media (max-width:700px){.bk-wall{columns:2;column-gap:10px}.bk-wall>figure{margin-bottom:10px;border-radius:14px}}' +
     '.bk-focus-box>.bk-media{filter:saturate(1.5) contrast(1.12) blur(1.2px);transform:scale(1.08)}' +
     '.bk-focus-box.is-live:not(.is-on)>.bk-media{animation:bk-wob 3.2s ease-in-out infinite alternate}' +
     '.bk-fx{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .7s var(--ease)}' +
@@ -357,7 +368,7 @@
       '</div></div><p class="bk-diff-note">' + H.diff.note + '</p></section>';
     // 6 focus toggle
     var pos = [['8%', '12%'], ['22%', '62%'], ['64%', '8%'], ['70%', '70%'], ['40%', '84%'], ['78%', '34%']];
-    s += '<section class="bk-wrap" id="moments"><div class="bk-focus-box bk-rv" data-bk-focus style="--bk-fimg:url(\'' + zimg(MEDIA.focus, 960) + '\')">' + slot(MEDIA.focus, 'صورة تتوضّح لما تشغّل التركيز', '(max-width: 900px) 100vw, 1320px') +
+    s += '<section class="bk-wrap" id="moments"><div class="bk-focus-box bk-rv" data-bk-focus style="--bk-fimg:url(\'' + zimg(mpos(MEDIA.focus)[0], 960) + '\')">' + slot(MEDIA.focus, 'صورة تتوضّح لما تشغّل التركيز', '(max-width: 900px) 100vw, 1320px') +
       '<div class="bk-fx" aria-hidden="true"><i class="bk-fx-r"></i><i class="bk-fx-c"></i><i class="bk-fx-s"></i><i class="bk-fx-s2"></i></div>' +
       H.focus.notis.map(function (n, i) {
         return '<div class="bk-noti" data-i="' + i + '" style="top:' + pos[i][0] + ';left:' + pos[i][1] + '" aria-hidden="true"><i class="bk-app bk-app-' + n[2] + '"></i><span><b>' + n[0] + '</b> <small>' + n[1] + '</small></span></div>';
@@ -387,8 +398,11 @@
       MEDIA.stories.map(function (u, i) {
         return '<article class="bk-story"><div class="bk-story-media">' + slot(u, 'فيديو تجربة عميل ' + '١٢٣٤٥٦'[i]) + '<div class="bk-story-quote"><span class="bk-stars">★★★★★</span><br>«اقتباس من تجربة العميل»<small>اسم العميل، المدينة</small></div></div></article>';
       }).join('') + '</div>' + cta(url) + '</div></section>';
+    // 10b photo wall: real photos at their own shape
+    if (MEDIA.wall && MEDIA.wall.length) s += '<section class="bk-wrap bk-sec"' + (hasStories ? '' : ' style="padding-top:clamp(56px,7vw,104px)"') + '><h2 class="bk-h2 bk-rv">' + H.wall.title + '</h2><p class="bk-lead bk-rv">' + H.wall.lead + '</p><div class="bk-wall bk-rv">' +
+      MEDIA.wall.map(function (w) { return '<figure style="aspect-ratio:' + w[1] + '/' + w[2] + '">' + slot(w[0], '', '(max-width: 700px) 50vw, (max-width: 900px) 33vw, 330px') + '</figure>'; }).join('') + '</div></section>';
     // 11 more reasons
-    s += reasonsBox(!hasStories);
+    s += reasonsBox(!hasStories && !(MEDIA.wall && MEDIA.wall.length) ? true : false);
     // 12 faq
     s += faqBlock('questions');
     // 13 outro
