@@ -1,3 +1,11 @@
+/* ===== Microsoft Clarity (project zq25km7e39), added 2026-12-09 =====
+   Session recordings and heatmaps for useblekka.com. Plain JS because Zid's JS box takes no <script> tags. */
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zq25km7e39");
+
 /* Blekka store skin loader. The full skin lives in GitHub repo imkjthukair-prog/blekka-kiosk, file store/blekka-skin.js,
    served from https://imkjthukair-prog.github.io/blekka-kiosk/store/blekka-skin.js. Edit it there.
    This box also draws the 1/2/3 offer picker early (the skin's own bundle() then skips), so quick tappers get the pair.
@@ -36,6 +44,84 @@
   sc.src = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/blekka-skin.js';
   sc.async = false;
   (D.head || D.documentElement).appendChild(sc);
+})();
+
+/* TikTok first screen, drawn from this box since 2026-12-09 so it shows about 1s sooner (no wait for the GitHub file).
+   THIS copy is the one visitors see: it sets window.__blekkaTT, so the same block in blekka-skin.js skips itself.
+   Edit the first screen here (and keep blekka-skin.js in step as the fallback). */
+/* ============================================================
+   TIKTOK FIRST SCREEN (2026-12-08)
+   Visitors from a TikTok ad (utm_source=tiktok or a ttclid in the link), or anyone inside TikTok's in-app browser,
+   see at the very top of the product page: the real demo clip, one line, the price and a button down to the offer
+   picker. The breadcrumbs are hidden for them. Everyone else sees the page as before.
+   Preview in any browser: add ?bk_tt=1 to the product link (?bk_tt=0 turns it off again in that tab).
+   Self-contained on purpose (the Zid JS box patches the rest of the product page).
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__blekkaTT) return;
+  window.__blekkaTT = true;
+  var D = document;
+  var TT = {
+    video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/58fed3f1-32c9-410c-aff5-3ea79a848973.mp4',   // real demo: the phone taps Blekka and the apps lock (720x1280, 6s, 0.8MB)
+    poster: 'https://img.zid.store/img/w=540,q=80,f=auto/https://media.zid.store/35dc165e-f872-4f61-93c2-c11dd237aae5/0f25c4f8-4f8f-4f00-813b-05f31c745b2c.jpg',
+    line: 'تقفل التطبيقات اللي تشتتك،<br>وما تنفتح إلا إذا قمت لها',
+    price: '١١٩', was: '١٥٠',
+    facts: ['للآيفون فقط', 'ضمان ٣٠ يوم'],
+    cta: 'اطلبها الحين'
+  };
+  var CSS = '.bk-tt{margin:10px auto 18px;max-width:520px;padding:14px 14px 16px;border-radius:24px;background:#fff;text-align:center}' +
+    '.bk-tt-vid{position:relative;margin:0 auto;height:clamp(200px,40vh,340px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#EAE4DF}' +
+    '.bk-tt-vid video{display:block;width:100%;height:100%;object-fit:cover}' +
+    '.bk-tt-line{margin:12px 0 0;font-size:clamp(18px,4.8vw,22px);font-weight:700;line-height:1.5;color:#1C2229}' +
+    '.bk-tt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}' +
+    '.bk-tt-price{margin:0;display:flex;align-items:baseline;gap:6px;color:#1C2229;font-size:15px;white-space:nowrap}' +
+    '.bk-tt-price b{font-size:27px;font-weight:700;line-height:1;color:#674063}.bk-tt-price s{opacity:.55}' +
+    '.bk-tt-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#674063;color:#fff!important;font-size:16px;font-weight:600;text-decoration:none!important}' +
+    '.bk-tt-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:#1C2229}' +
+    '.bk-tt-facts li{display:inline-flex;align-items:center;gap:5px}.bk-tt-facts svg{color:#674063;flex:0 0 auto}' +
+    '.bk-tt-hide{display:none!important}';
+  var TICK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+
+  function fromTikTok() {
+    var q = location.search, v = null;
+    if (/[?&]bk_tt=0(&|$)/.test(q)) v = '0';
+    else if (/[?&](bk_tt=1|ttclid=)/.test(q) || /[?&]utm_source=tiktok(&|$)/i.test(q) || /BytedanceWebview|musical_ly|TikTok/i.test(navigator.userAgent || '')) v = '1';
+    try { if (v) sessionStorage.setItem('bk_tt', v); else v = sessionStorage.getItem('bk_tt'); } catch (e) {}
+    return v === '1';
+  }
+  function build() {
+    var grid = D.getElementById('product-main-section');
+    if (!grid) return false;
+    if (D.querySelector('.bk-tt')) return true;
+    if (!D.getElementById('bk-tt-css')) { var st = D.createElement('style'); st.id = 'bk-tt-css'; st.textContent = CSS; D.head.appendChild(st); }
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    grid.insertAdjacentHTML('beforebegin',
+      '<section class="bk-tt" aria-label="بلكه">' +
+        '<div class="bk-tt-vid"><video src="' + TT.video + '" poster="' + TT.poster + '" muted' + (still ? ' controls' : ' autoplay') + ' loop playsinline preload="auto" aria-label="بلكه تقفل التطبيقات"></video></div>' +
+        '<p class="bk-tt-line">' + TT.line + '</p>' +
+        '<div class="bk-tt-row"><p class="bk-tt-price"><b>' + TT.price + '</b> ريال <span>بدل <s>' + TT.was + '</s></span></p>' +
+        '<a class="bk-tt-btn" href="#product-form">' + TT.cta + '</a></div>' +
+        '<ul class="bk-tt-facts">' + TT.facts.map(function (f) { return '<li>' + TICK + f + '</li>'; }).join('') + '</ul>' +
+      '</section>');
+    var v = D.querySelector('.bk-tt video');
+    if (v && !still) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    var nav = D.querySelector('nav[aria-label="breadcrumb"]'), crumbs = nav && nav.closest('section');
+    if (crumbs && !crumbs.contains(grid) && crumbs.textContent.trim() === nav.textContent.trim()) crumbs.classList.add('bk-tt-hide');
+    D.querySelector('.bk-tt-btn').addEventListener('click', function (e) {
+      var t = D.querySelector('.bk-bundle') || D.querySelector('[data-product-actions]');
+      if (!t) return;
+      e.preventDefault();
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 24, behavior: still ? 'auto' : 'smooth' });
+    });
+    return true;
+  }
+  function start() {
+    if (!D.body || D.body.getAttribute('data-template') !== 'product_details' || !fromTikTok()) return;
+    var n = 0;
+    (function wait() { if (build() || n++ > 40) return; setTimeout(wait, 125); })();
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
 
 /* ===== Product page patch, 2026-12-07 =====
