@@ -107,14 +107,14 @@
     demo: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/58fed3f1-32c9-410c-aff5-3ea79a848973.mp4',   // phone tapping Blekka (real demo, vertical 720x1280, 6s, 0.8MB)
     demoPoster: ZM + '0f25c4f8-4f8f-4f00-813b-05f31c745b2c.jpg',
     demoTall: true,       // true when the demo is a vertical (9:16) phone clip
-    how: [ZM + '4b265bc9-fb4a-4291-91f2-f6bde371aec6.png', ZM + '35176c0e-98e3-423b-bc98-d2dd6ded1cee.png', ZM + '7bce80ed-b4ff-4f28-9fa2-06aa798496bc.png', ZM + '0cc8ac7b-1da8-4af3-9cc7-ff331a7fe30d.jpg', ZM + '46519c2f-adf7-4429-81c6-932045536483.png', ZM + 'de16d46d-8923-45c5-9ac5-aed73cd7514a.png'],   // step photos; each step in HOME.how picks one by number (0 = first)
-    diff: ZM + '30a0180f-9c73-4066-b0df-d05afe742440.jpg',
-    focus: ZM + '95346bc7-5961-4c9b-aae9-7676cb228b53.jpg',
-    modes: [ZM + '8f2357b4-c8e4-46d5-b2fd-dad79fc55812.jpg', ZM + '7c0e474e-a7bd-447d-b89b-f6fc3bc2d75a.jpg', ZM + 'd1114c7b-f4c1-4bcc-a49e-e8c2be630f51.jpg', ZM + '31d4fe3a-8877-4259-816d-1f8f89615bc1.jpg'],
-    buy: ZM + 'f46a35e7-a3cb-481b-b55b-3b0cfcfe58f5.jpg',
+    how: [ZM + '4b265bc9-fb4a-4291-91f2-f6bde371aec6.png', ZM + '35176c0e-98e3-423b-bc98-d2dd6ded1cee.png', ZM + '7bce80ed-b4ff-4f28-9fa2-06aa798496bc.png', ZM + '1018d145-f8c1-4c60-8bc5-ef15ced5cd79.jpg', ZM + '46519c2f-adf7-4429-81c6-932045536483.png', ZM + 'de16d46d-8923-45c5-9ac5-aed73cd7514a.png'],   // step photos; each step in HOME.how picks one by number (0 = first)
+    diff: ZM + '4e806d57-50e5-4051-bb53-81f98565683c.jpg',
+    focus: ZM + '33fecc0f-36f8-4502-a08b-b6fec1b3b70a.jpg',
+    modes: [ZM + '3ccd0aca-e92d-4583-a95c-0e808c3225d7.jpg', ZM + 'c5c5746d-55e4-4671-919a-c02cea09d1d9.jpg', ZM + '5780b42d-b2ba-4806-b56f-900bb306326a.jpg', ZM + 'aa3ef83d-aa77-4e36-b72e-ee8322ace77b.jpg'],   // study, family, workout, deep work (real photos, 2026-12-10)
+    buy: ZM + '386da016-c23e-4071-9458-af3bbaf75231.jpg',
     stories: ['', '', '', ''],   // real customer videos; the section stays hidden until at least one is set
-    reasons: ZM + 'e137faef-0189-4df0-944c-260756fa3bb8.jpg',
-    outro: [ZM + 'be5a6cce-1d4a-4867-a91d-fb603d116b96.jpg', ZM + '59065e55-1d7c-45e4-a553-9b5935545e44.jpg', ZM + 'fdbff402-83ca-4dcc-afdb-8d7e5e14f52a.jpg', ZM + '841753dd-867f-47c8-ac49-33fd967abde9.jpg', ZM + 'd307fbe6-9af2-44e8-ba64-a5dff4dc8eb1.jpg']
+    reasons: ZM + 'dda7d974-8b9a-4acd-8db6-b8e7ea6d3301.jpg',
+    outro: [ZM + 'ca7a9fad-5aed-478c-82fc-42d723faeb4a.jpg', ZM + '553b10f8-02ad-495f-bdcc-41061dc97a33.jpg', ZM + '55c88e13-3155-48bf-94f0-2c52709b428d.jpg', ZM + '518eb234-5252-4f11-a319-4c512a3f33d6.jpg', ZM + 'f13b607e-c7ce-47a2-8100-d5e8ee32d615.jpg']
   };
   var HOME = {
     hero: { kicker: 'صُنع في السعودية', title: 'جوالك بس<br>بدون المشتّتات', text: 'بلكه قطعة صغيرة تقفل مشتّتات جوالك بلمسة، وما تفتحها إلا لمسة ثانية.', cta: 'تسوّق الآن' },
