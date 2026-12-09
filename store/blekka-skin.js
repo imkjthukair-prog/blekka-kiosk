@@ -152,7 +152,7 @@
      (Marketing → offers/discounts) so the cart and checkout charge these prices. */
   var BUNDLE = { title: 'اختر عرضك', base: 119, default: 2, tiers: [
     [1, 119, '', true],
-    [2, 149, 'الأكثر طلبًا', true],
+    [2, 159, 'الأكثر طلبًا', true],
     [3, 199, 'أفضل قيمة', true]] };
 
   /* comparison table on the product page: 1 = yes, 0 = no, any text is shown as written */
