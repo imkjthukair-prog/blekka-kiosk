@@ -233,15 +233,22 @@
     '.bk-focus-box.is-on .bk-noti[data-i="1"]{transition-delay:.06s}.bk-focus-box.is-on .bk-noti[data-i="2"]{transition-delay:.12s}.bk-focus-box.is-on .bk-noti[data-i="3"]{transition-delay:.18s}.bk-focus-box.is-on .bk-noti[data-i="4"]{transition-delay:.24s}.bk-focus-box.is-on .bk-noti[data-i="5"]{transition-delay:.3s}' +
     '.bk-noti{transition:opacity .5s var(--ease),transform .7s var(--ease),filter .5s}' +
     '@media (prefers-reduced-motion:reduce){.bk-focus-box *{animation:none!important}}' +
-    '.bk-hero-box.is-bg{background:#121826}.bk-hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}.bk-hero-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px);transform:scale(1.03)}' +
-    '.bk-hero-box.is-bg::after{background:linear-gradient(to left,#10141ee6 0%,#10141ea6 30%,#10141e3d 56%,transparent 74%),linear-gradient(to top,#10141e99,transparent 42%)}' +
-    '.bk-hero-box.is-bg .bk-hero-copy{text-shadow:0 2px 22px #00000059}' +
-    '@media (max-width:700px){.bk-hero-box.is-bg{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:linear-gradient(#082238 0%,#0c5c90 100%)}' +
-    '.bk-hero-box.is-bg::after{display:none}.bk-hero-box.is-bg .bk-hero-copy{position:relative;z-index:1;order:0;padding:30px 22px 0}' +
-    '.bk-hero-box.is-bg .bk-hero-bg{position:relative;inset:auto;z-index:0;order:1;margin-top:-56vw;aspect-ratio:1076/1928}' +
-    '.bk-hero-box.is-bg .bk-hero-bg video{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}}' +
-    '@media (max-width:380px){.bk-hero-box.is-bg .bk-hero-bg{margin-top:-44vw}}' +
-    '@media (max-width:700px){.bk-hero-box.is-bg .bk-hero-bg video{filter:blur(2px)}}' +
+    /* hero: Blekka on a warm wall (looping video). Bigger screens: a 2.4:1 clip, tile + phone on the left, dark words on the bare wall to the right.
+       The box fills the first screen (never taller than width/1.9, never wider than 2.8:1) so the tile and phone are never cropped. */
+    '.bk-hero-box.is-bg{background:#CDC5BC;align-items:center;min-height:0;height:clamp(500px,calc(100vh - 170px),calc((100vw - 40px) / 1.9));height:clamp(max(500px,calc((100vw - 40px) / 2.8)),calc(100svh - 170px),calc((100vw - 40px) / 1.9))}' +
+    '.bk-hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}.bk-hero-bg video{width:100%;height:100%;object-fit:cover;object-position:0% 50%;display:block}' +
+    '.bk-hero-box.is-bg::after{display:none}' +
+    '.bk-hero-box.is-bg .bk-hero-copy{color:var(--ink);max-width:min(600px,46%);margin-inline-start:clamp(28px,6vw,110px);padding:clamp(24px,3vw,48px) 0}' +
+    '.bk-hero-box.is-bg .bk-hero-copy>p:not(.bk-kicker){color:#1C2229b8;text-wrap:balance}' +
+    '.bk-hero-box.is-bg .bk-kicker{color:var(--ink);background:#ffffff70;border-color:#1C22291f;-webkit-backdrop-filter:none;backdrop-filter:none}' +
+    /* phones: words on top, then the 4:5 clip; its top fades into the same wall colours and the phone rises from the bottom edge */
+    '@media (max-width:700px){.bk-hero-box.is-bg{display:flex;flex-direction:column;align-items:stretch;height:auto;background:linear-gradient(90deg,#DDD8D4 0%,#CFC6BE 55%,#CDC4BB 100%)}' +
+    '.bk-hero-box.is-bg .bk-hero-copy{position:relative;z-index:1;order:0;max-width:none;margin:0;padding:24px 20px 0}' +
+    '.bk-hero-box.is-bg h1{margin-top:14px!important}' +
+    '.bk-hero-box.is-bg .bk-hero-copy>p:not(.bk-kicker){margin-top:10px!important;font-size:16px;line-height:1.75;text-wrap:balance}' +
+    '.bk-hero-box.is-bg .bk-btn{margin-top:20px}' +
+    '.bk-hero-box.is-bg .bk-hero-bg{position:relative;inset:auto;z-index:0;order:1;margin-top:-34px;aspect-ratio:1080/1350}' +
+    '.bk-hero-box.is-bg .bk-hero-bg video{object-position:50% 50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%)}}' +
     '@media (min-width:901px){.bk-collage>div:nth-child(5){top:50%;left:44%;width:12%;height:22%}}' +
     /* phones + tablets: show the wide photos (almost) whole */
     '@media (max-width:900px){' +
@@ -630,13 +637,13 @@
   else boot();
 })();
 
-/* ===== BLEKKA hero: the video fills the hero behind the words (vertical clip on phones, wide clip on bigger screens) ===== */
+/* ===== BLEKKA hero: the video fills the hero behind the words (4:5 clip under the words on phones, 2.4:1 clip beside them on bigger screens) ===== */
 (function () {
   'use strict';
-  var HERO_VIDEO = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/f94b0426-8b50-446d-acc2-0590f8352cc0.mp4';   // phones: 1076x1924, 18s loop
-  var HERO_POSTER = 'https://img.zid.store/img/w=1080,q=85,f=auto/https://media.zid.store/35dc165e-f872-4f61-93c2-c11dd237aae5/be466daa-6320-4206-8aa7-2218eedee358.jpg';
-  var HERO_VIDEO_WIDE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/21be78b2-515a-4c2b-ac99-4fd9b804c017.mp4';   // tablets and desktop: 1920x1080, 18s loop
-  var HERO_POSTER_WIDE = 'https://img.zid.store/img/w=1920,q=85,f=auto/https://media.zid.store/35dc165e-f872-4f61-93c2-c11dd237aae5/5c831c00-312c-4b0a-9298-623e94eb99f4.jpg';
+  var HERO_VIDEO = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/cdb013fb-9a57-4bb8-9dcf-c9a8e48f8888.mp4';   // phones: 1080x1350, 9s loop (tile on the wall, phone floats up and scans)
+  var HERO_POSTER = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-phone-poster.jpg';
+  var HERO_VIDEO_WIDE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/a6ed36b7-6de0-4c2f-b569-1c763d946ebc.mp4';   // tablets and desktop: 2304x960 (2.4:1), same 9s loop, tile + phone on the left fifth
+  var HERO_POSTER_WIDE = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-desktop-poster.jpg';
   var mq = window.matchMedia('(max-width: 700px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pick() { return mq.matches || !HERO_VIDEO_WIDE ? [HERO_VIDEO, HERO_POSTER] : [HERO_VIDEO_WIDE, HERO_POSTER_WIDE]; }
   function play(v) { if (still) return; v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
