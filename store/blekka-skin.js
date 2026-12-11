@@ -102,12 +102,13 @@
   /* ---------------- home (getbrick.com flow) ----------------
      MEDIA: paste an image or .mp4 URL to replace a placeholder. Leave '' to keep the wireframe. */
   var ZM = 'https://media.zid.store/35dc165e-f872-4f61-93c2-c11dd237aae5/';   // Zid media library (images live on the hidden holder product)
+  var G = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/';   // files kept in this repo (GitHub Pages)
   var MEDIA = {
     hero: '',              // the hero uses HERO_VIDEO at the end of this file
     demo: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/58fed3f1-32c9-410c-aff5-3ea79a848973.mp4',   // phone tapping Blekka (real demo, vertical 720x1280, 6s, 0.8MB)
     demoPoster: ZM + '0f25c4f8-4f8f-4f00-813b-05f31c745b2c.jpg',
     demoTall: true,       // true when the demo is a vertical (9:16) phone clip
-    how: [ZM + '4b265bc9-fb4a-4291-91f2-f6bde371aec6.png', ZM + '35176c0e-98e3-423b-bc98-d2dd6ded1cee.png', ZM + '7bce80ed-b4ff-4f28-9fa2-06aa798496bc.png', ZM + '1018d145-f8c1-4c60-8bc5-ef15ced5cd79.jpg|55% 50%', ZM + '46519c2f-adf7-4429-81c6-932045536483.png', ZM + 'de16d46d-8923-45c5-9ac5-aed73cd7514a.png'],   // step photos; each step in HOME.how picks one by number (0 = first)
+    how: [G + 'steps/step1-home.jpg', G + 'steps/step2-apps.jpg', G + 'steps/step3-scan.jpg', G + 'steps/step4-blocked.jpg', G + 'steps/step5-shield.jpg'],   // step screens from the current app (Dec 2026, status bar cleaned); each step in HOME.how picks one by number
     diff: ZM + '56a4bc47-de35-456d-a0c1-23b78b66a391.jpg|17% 100%',   // phone + tile left on the nightstand, away from the person; anchored so the tile stays clear of the chips
     focus: ZM + '33fecc0f-36f8-4502-a08b-b6fec1b3b70a.jpg',
     modes: [ZM + '3ccd0aca-e92d-4583-a95c-0e808c3225d7.jpg', ZM + 'c5c5746d-55e4-4671-919a-c02cea09d1d9.jpg', ZM + '54d85d65-b946-4a8c-8356-016f4ef6007e.jpg|30% 50%', ZM + 'aa3ef83d-aa77-4e36-b72e-ee8322ace77b.jpg'],   // study, family, workout, deep work (real photos, 2026-12-10)
@@ -127,10 +128,10 @@
     split: { bold: 'جدار صدقي بينك وبين جوالك', light: 'قرّب جوالك على البلكه ورجّع وقتك وحياتك. مافيه لفّات ولا ثغرات لين تقرر ترجع', cta: 'احصل على بلكه' },
     how: { title: 'كيف تشتغل بلكه؟', lead: 'خمس خطوات بسيطة، والإعداد مرة وحدة بس.', steps: [   // [title, text, 'screen' or 'photo', photo number in MEDIA.how]
       ['افتح تطبيق بلكه', 'حمّل التطبيق من متجر آبل، وكل شي يبدأ من الشاشة الرئيسية.', 'screen', 0],
-      ['اختر وش تقفل', 'انستقرام، تيك توك، سناب... اختر التطبيقات اللي تسرق وقتك بالاسم، والباقي يشتغل عادي.', 'screen', 2],
-      ['قرّب جوالك من بلكه', 'لمسة وحدة، وتبدأ جلسة التركيز.', 'photo', 3],
-      ['ركّز وأنت مرتاح', 'العدّاد يحسب وقتك، والمشتّتات بعيدة عنك.', 'screen', 4],
-      ['ما فيه تجاوز', 'التطبيق يبقى مبلّك لين تقوم وتلمس بلكه من جديد.', 'screen', 5]] },
+      ['اختر وش تقفل', 'انستقرام، تيك توك، سناب... اختر التطبيقات اللي تسرق وقتك بالاسم، والباقي يشتغل عادي.', 'screen', 1],
+      ['قرّب جوالك من بلكه', 'لمسة وحدة، وتبدأ جلسة التركيز.', 'screen', 2],
+      ['ركّز وأنت مرتاح', 'العدّاد يحسب وقتك، والمشتّتات بعيدة عنك.', 'screen', 3],
+      ['ما فيه تجاوز', 'التطبيق يبقى مبلّك لين تقوم وتلمس بلكه من جديد.', 'screen', 4]] },
     cta: 'احصل على بلكه', guarantee: 'ضمان ذهبي ٣٠ يوم',
     diff: { title: 'وش يميّز بلكه؟', lead: 'ما تقدر تضغط «تجاهل الحد» وتكمّل. في الحلول الثانية، «المفتاح» اللي يرجّع المشتّتات دايم في يدك.',
       chips: [['حدود وقت الشاشة', 'سهل تتجاهلها'], ['حذف التطبيقات', 'سهل ترجع تنزّلها'], ['الوضع الرمادي', 'سهل تلغيه']],
@@ -364,12 +365,11 @@
     // 2 marquee
     var m = H.marquee.map(function (t) { return '<span>' + t + '</span>'; }).join('');
     s += '<div class="bk-marquee" aria-hidden="true"><div class="bk-marquee-track">' + m + m + m + m + '</div></div>';
-    // 3 split value proposition (copy first = right side in RTL; demo = left side)
-    s += demoSplit('idea', url);
+    // 3 (removed 2026-12-11) the self-filmed demo split: the hero video already shows the phone scanning Blekka
     // 4 how it works
     s += howSteps('how', cta(url));
     // 5 what makes Blekka different
-    s += '<section class="bk-wrap bk-sec" style="padding-top:0"><h2 class="bk-h2 bk-rv">' + H.diff.title + '</h2><p class="bk-lead bk-rv">' + H.diff.lead + '</p>' +
+    s += '<section class="bk-wrap bk-sec" id="idea" style="padding-top:0"><h2 class="bk-h2 bk-rv">' + H.diff.title + '</h2><p class="bk-lead bk-rv">' + H.diff.lead + '</p>' +
       '<div class="bk-diff-media bk-rv">' + slot(MEDIA.diff, 'صورة لايف ستايل', '(max-width: 900px) 100vw, 1320px') + '<div class="bk-chips">' +
       H.diff.chips.map(function (c) { return '<div class="bk-chip"><b>' + c[0] + '</b><small>' + icon('x', 13) + c[1] + '</small></div>'; }).join('') +
       '</div></div><p class="bk-diff-note">' + H.diff.note + '</p></section>';
@@ -640,10 +640,10 @@
 /* ===== BLEKKA hero: the video fills the hero behind the words (4:5 clip under the words on phones, 2.4:1 clip beside them on bigger screens) ===== */
 (function () {
   'use strict';
-  var HERO_VIDEO = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/cdb013fb-9a57-4bb8-9dcf-c9a8e48f8888.mp4';   // phones: 1080x1350, 9s loop (tile on the wall, phone floats up and scans)
-  var HERO_POSTER = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-phone-poster.jpg';
-  var HERO_VIDEO_WIDE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/a6ed36b7-6de0-4c2f-b569-1c763d946ebc.mp4';   // tablets and desktop: 2304x960 (2.4:1), same 9s loop, tile + phone on the left fifth
-  var HERO_POSTER_WIDE = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-desktop-poster.jpg';
+  var HERO_VIDEO = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/49635edd-0ad7-4fdf-8d7b-53deb799e58f.mp4';   // phones: 1080x1350, 9s loop (tile on the wall, phone floats up and scans)
+  var HERO_POSTER = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-phone-poster-v2.jpg';
+  var HERO_VIDEO_WIDE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Lbz1xOBeVQH7UsE5dWqe1uF0xR/3e7f60d5-56cf-44a8-bf45-12d7e783b123.mp4';   // tablets and desktop: 2304x960 (2.4:1), same 9s loop, tile + phone on the left fifth
+  var HERO_POSTER_WIDE = 'https://imkjthukair-prog.github.io/blekka-kiosk/store/hero/hero-desktop-poster-v2.jpg';
   var mq = window.matchMedia('(max-width: 700px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pick() { return mq.matches || !HERO_VIDEO_WIDE ? [HERO_VIDEO, HERO_POSTER] : [HERO_VIDEO_WIDE, HERO_POSTER_WIDE]; }
   function play(v) { if (still) return; v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
